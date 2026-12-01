@@ -57,7 +57,7 @@ npm run start   # 运行生产构建（需先 build）
 
 ## 交互说明
 
-- **THE GATE**：抽象 Chrome Torus Knot 雕塑保留在背景中，叠加幽蓝反射与底部冷光。前景改为 `HalfMusic / HalfArt` 错落双行大字：上行更大、下行右移且更小，实心字使用冷米白，空心字加粗描边并填入深蓝灰；悬浮标题时实心 / 空心互逆、第二行轻微右移。三行歌词 `Sipping on the blue / Young Kysh making a move / Make me outta the hood` 悬浮时右移、变亮并出现幽蓝辉光。顶部 `KYSHIBLUE` 只保留一个导航栏 Logo，使用等宽字体与宽字距。`Enter the world` 穿越入口进入 `/music`；可点 `Skip` 或按 `ESC` 跳过入场动画，`Enter` 键也可进入。
+- **THE GATE**：抽象 Chrome Torus Knot 雕塑保留在背景中，叠加冰蓝反射与底部冰蓝点光。前景为 `The Ice / Chain Shine` 错落双行大字：上行更大、下行右移且更小，实心字使用金属渐变，空心字加粗玻璃描边；悬浮标题时实心 / 空心互逆、第二行轻微右移。三行歌词 `Sipping on the blue / Young Kysh making a move / Make me outta the hood` 悬浮时右移、变亮并出现冰蓝辉光。顶部 `KYSHIBLUE` 只保留一个导航栏 Logo，等宽字体、宽字距、金属渐变。`Enter the world` 为金属实体按钮，穿越入口进入 `/music`；可点 `Skip` 或按 `ESC` 跳过入场动画，`Enter` 键也可进入。
 - **THE ARCHIVE**：3D 空间内专辑封面漂浮，Hover 浮起发光并显示信息，点击打开详情，滚轮推进镜头纵深。`Controll1001` 与《佛哦佛》固定排在 3D 场景最前。右上角 `3D ON/OFF` 可关闭 3D 画布，只用普通列表浏览（移动端/低性能设备推荐）。
 - **SIGNAL LAB**：首页 Gate 后的互动层，包含五个模块：
   1. `Current Signal` — 当前在听 / 在做 / 在想 / 开放合作。
@@ -65,7 +65,7 @@ npm run start   # 运行生产构建（需先 build）
   3. `Signal Generator` — Warmth / Grain / Tension 滑杆实时改变视觉卡片。
   4. `Under the Hood` — 展示实时 FPS、DPR、canvas 数量与技术栈。
   5. `Open Channel` — 用 Intent + Vibe + 一句话生成预填邮件，降低联系门槛。
-- **首页简介**：`KYSHIBLUE` 小标悬浮变幽蓝并拉大字距；三行歌词逐行悬浮右移，标题整体悬浮时实心 / 空心字互逆；说明文字悬浮时出现幽蓝左边框、淡蓝底色与位移；`Read the manifesto →` 悬浮变亮并右移，点击进入 `/about`。
+- **首页简介**：`KYSHIBLUE` 小标悬浮变冰蓝并拉大字距；三行歌词逐行悬浮右移，标题整体悬浮时实心 / 空心字互逆；说明文字悬浮时出现冰蓝左边框、淡蓝底色与位移；`Read the manifesto →` 悬浮变亮并右移，点击进入 `/about`。
 - 尊重系统「减少动态效果」偏好：开启后跳过入场动画并缩短转场。
 
 ---
@@ -107,19 +107,20 @@ src/
 
 ---
 
-## 设计系统
+## 设计系统 — 液态金属（Chrome / Liquid Metal）
 
-| 名称            | 色值        | 用途            |
-| ------------- | --------- | ------------- |
-| Void Black    | `#050505` | 主背景           |
-| Dark Gray     | `#171717` | 次级背景          |
-| Accent Slate  | `#2A2A2E` | 选中态 / 描边（中性灰） |
-| Deep Violet   | `#30143F` | 氛围色           |
-| Chrome Silver | `#A8A8AD` | 金属元素 / 次级强调   |
-| Bone White    | `#E8E4DC` | 主文字           |
-| Muted Gray    | `#888888` | 辅助文字          |
+| 名称           | 色值                       | 用途                     |
+| ------------ | ------------------------ | ---------------------- |
+| Night Void   | `#06070B`                | 主背景（深蓝黑 + 冰蓝/靛蓝氛围光）  |
+| Dark Gray    | `#10121A`                | 次级背景                  |
+| Bone White   | `#ECECF1`                | 主文字                   |
+| Ice          | `#8BE9FF`                | 主强调（选中态 / 链接 hover）   |
+| Indigo       | `#6C7BFF`                | 次级强调（渐变终点 / 氛围光）     |
+| Muted Gray   | `#7D8292`                | 辅助文字                   |
 
-Tailwind 中已注册 `bg-void / text-bone / text-chrome / text-muted` 等工具类。界面只使用黑、冷白与深紫，不设高饱和强调色；标题与小字统一为无衬线字体、`tracking-brutal` 字距，英文文案采用首字母大写。全局叠加胶片颗粒与扫描线，可在 `globals.css` 中调整或移除。
+Tailwind 中已注册 `bg-void / text-bone / text-chrome / text-indigo / text-muted` 等工具类（`chrome` 已重定义为 Ice `#8BE9FF`）。
+
+视觉语言：金属渐变标题字（`.metal-text`）、冰蓝→靛蓝渐变字（`.accent-gradient`）、玻璃描边（`.panel-chrome / .chip / .btn-ghost`）、金属实体按钮（`.btn-metal`）、封面玻璃框 + 高光扫过（`.cover-chrome`）、列表行悬浮光线（`.row-chrome`）。选中态 chip 使用深色文字配冰蓝渐变填充以保证可读性。全局叠加胶片颗粒与扫描线，可在 `globals.css` 中调整或移除。3D 场景（Gate / Archive / Marionette）的氛围光同步使用冰蓝 + 靛蓝，不再有紫色。
 
 ---
 

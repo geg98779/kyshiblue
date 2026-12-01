@@ -18,7 +18,7 @@ export default function ArtistsPage() {
         塑造这个宇宙的创作者们。点击名字进入个人档案。
       </p>
 
-      <div className="mt-14 grid gap-px bg-[#1f1f1f] md:grid-cols-2">
+      <div className="mt-14 grid gap-px bg-white/10 md:grid-cols-2">
         {artists.map((a) => (
           <Link
             key={a.slug}
@@ -26,7 +26,7 @@ export default function ArtistsPage() {
             className="group bg-void p-8 transition-colors duration-500 hover:bg-white/5"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-2xl tracking-wide text-bone md:text-3xl">
+              <h2 className="font-display text-2xl tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-3xl">
                 {a.name}
               </h2>
               <span className="font-mono text-[10px] tracking-brutal text-muted">

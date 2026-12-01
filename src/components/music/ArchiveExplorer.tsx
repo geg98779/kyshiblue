@@ -84,7 +84,7 @@ export default function ArchiveExplorer({ albums }: { albums: Album[] }) {
     <>
       {/* 3D 档案空间 */}
       {view3d && (
-        <section className="relative h-[78svh] w-full overflow-hidden border-b border-[#1a1a1a]">
+        <section className="relative h-[78svh] w-full overflow-hidden border-b border-white/10">
           <ArchiveScene
             albums={sceneAlbums}
             onHover={handleHover}
@@ -142,13 +142,13 @@ export default function ArchiveExplorer({ albums }: { albums: Album[] }) {
             {hovered && !selected && (
               <motion.div
                 key={hovered.slug}
-                className="pointer-events-none absolute bottom-8 left-8 z-10 max-w-sm border border-[#2a2a2a] bg-void/85 p-5 backdrop-blur-md"
+                className="panel-chrome pointer-events-none absolute bottom-8 left-8 z-10 max-w-sm p-5"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.25 }}
               >
-                <p className="font-mono text-[10px] tracking-brutal text-bone">
+                <p className="font-mono text-[10px] tracking-brutal text-chrome">
                   {hovered.year} · {hovered.rating.toFixed(1)} / 10
                 </p>
                 <h3 className="mt-2 font-display text-xl text-bone">
@@ -192,18 +192,20 @@ export default function ArchiveExplorer({ albums }: { albums: Album[] }) {
               </FilterChip>
             ))}
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search the archive…"
               aria-label="搜索专辑或艺术家"
-              className="w-full border border-[#2a2a2a] bg-transparent px-4 py-2.5 font-mono text-xs tracking-brutal text-bone placeholder:text-muted focus:border-[#3a3a40] focus:outline-none md:w-64"
+              className="input-chrome w-full px-4 py-2.5 font-mono text-xs tracking-brutal md:w-64"
             />
             <button
               onClick={() => setView3d((v) => !v)}
-              className="shrink-0 border border-[#2a2a2a] px-4 py-2.5 font-mono text-xs tracking-brutal text-muted transition-colors hover:border-[#3a3a40] hover:text-bone"
+              className={`shrink-0 px-4 py-2.5 font-mono text-xs tracking-brutal ${
+                view3d ? "chip chip-on" : "chip text-muted"
+              }`}
               aria-pressed={view3d}
             >
               {view3d ? "3D on" : "3D off"}
@@ -239,10 +241,8 @@ function FilterChip({
   return (
     <button
       onClick={onClick}
-      className={`border px-3.5 py-1.5 font-mono text-[10px] tracking-brutal transition-all duration-300 ${
-        active
-          ? "border-[#3a3a40] bg-[#2a2a2e] text-bone"
-          : "border-[#2a2a2a] text-muted hover:border-[#3a3a40] hover:text-bone"
+      className={`px-3.5 py-1.5 font-mono text-[10px] tracking-brutal ${
+        active ? "chip chip-on" : "chip text-muted"
       }`}
     >
       {children}

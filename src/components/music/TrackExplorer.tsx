@@ -41,7 +41,7 @@ export default function TrackExplorer({ tracks }: { tracks: Track[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search tracks…"
           aria-label="搜索单曲"
-          className="border border-[#2a2a2a] bg-transparent px-4 py-2.5 font-mono text-xs tracking-brutal text-bone placeholder:text-muted focus:border-[#3a3a40] focus:outline-none md:w-56"
+          className="input-chrome px-4 py-2.5 font-mono text-xs tracking-brutal md:w-56"
         />
       </div>
 
@@ -53,13 +53,13 @@ export default function TrackExplorer({ tracks }: { tracks: Track[] }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.3) }}
-            className="group border border-transparent border-b-[#1f1f1f] p-5 transition-colors duration-300 hover:border-[#3a3a40] hover:bg-dark-gray/60"
+            className="row-chrome group border-b border-white/10 p-5 pl-6 hover:bg-white/[0.03]"
           >
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
               <span className="font-mono text-xs text-muted">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h2 className="font-display text-xl tracking-wide text-bone md:text-2xl">
+              <h2 className="font-display text-xl tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-2xl">
                 {t.title}
               </h2>
               <span className="font-mono text-xs text-muted">{t.artistName}</span>
@@ -110,10 +110,8 @@ function Chip({
   return (
     <button
       onClick={onClick}
-      className={`border px-3 py-1.5 font-mono text-[10px] tracking-brutal transition-all duration-300 ${
-        active
-          ? "border-[#3a3a40] bg-[#2a2a2e] text-bone"
-          : "border-[#2a2a2a] text-muted hover:border-[#3a3a40] hover:text-bone"
+      className={`px-3 py-1.5 font-mono text-[10px] tracking-brutal ${
+        active ? "chip chip-on" : "chip text-muted"
       }`}
     >
       {children}

@@ -19,9 +19,9 @@ export default function AlbumCard({ album, index = 0 }: { album: Album; index?: 
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
       >
       <Link href={`/music/albums/${album.slug}`} className="group block">
-        <div className="relative border border-[#222] transition-colors duration-500 group-hover:border-[#3a3a40]">
-          <div className="relative overflow-hidden">
-            <div className="transition-transform duration-700 ease-out group-hover:scale-[1.1] group-hover:-rotate-[1.5deg]">
+        <div className="cover-chrome">
+          <div className="relative">
+            <div className="transition-transform duration-700 ease-out group-hover:scale-[1.06]">
               <CoverArt
                 cover={album.cover}
                 coverImage={album.coverImage}
@@ -29,8 +29,12 @@ export default function AlbumCard({ album, index = 0 }: { album: Album; index?: 
                 artistName={album.artistName}
               />
             </div>
+            {/* 评分玻璃徽章 */}
+            <span className="absolute right-2 top-2 z-[3] rounded-full border border-white/25 bg-void/65 px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-bone backdrop-blur-md">
+              {album.rating.toFixed(1)}
+            </span>
             {/* Hover 底部信息条 */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between bg-gradient-to-t from-void/95 to-transparent px-3 pb-2 pt-8 transition-transform duration-500 group-hover:translate-y-0">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex translate-y-full items-center justify-between bg-gradient-to-t from-void/95 to-transparent px-3 pb-2 pt-8 transition-transform duration-500 group-hover:translate-y-0">
               <span className="font-mono text-[10px] tracking-brutal text-bone">
                 {album.year} · {album.rating.toFixed(1)}
               </span>

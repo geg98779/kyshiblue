@@ -165,7 +165,7 @@ export default function Gate() {
             <button
               onClick={enterWorld}
               disabled={phase !== "idle"}
-              className="group relative border border-[#3a3a40] bg-void/60 px-12 py-4 font-mono text-sm tracking-brutal text-bone backdrop-blur-md transition-all duration-500 hover:border-[#4b6c82] hover:bg-[#0f1620]"
+              className="btn-metal group relative px-12 py-4 font-mono text-sm tracking-brutal"
             >
               Enter the world
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] tracking-brutal text-muted opacity-0 transition-opacity duration-500 group-hover:opacity-100">

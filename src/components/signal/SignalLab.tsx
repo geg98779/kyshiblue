@@ -103,7 +103,7 @@ function CurrentSignal() {
   ];
 
   return (
-    <article className="signal-card group relative overflow-hidden border border-[#2a2a2a] bg-dark-gray/40 p-6 transition-colors duration-500 hover:border-[#3a3a40]">
+    <article className="signal-card group relative overflow-hidden panel-chrome p-6">
       <p className="section-label">Current signal</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         Alive, not archived
@@ -112,7 +112,7 @@ function CurrentSignal() {
         {rows.map((r) => (
           <div
             key={r.label}
-            className="group/row flex items-baseline justify-between gap-4 border-b border-[#222] pb-3 transition-all duration-300 hover:border-[#4b6c82] hover:pl-1"
+            className="group/row flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 transition-all duration-300 hover:border-chrome/50 hover:pl-1"
           >
             <span className="font-mono text-[10px] tracking-brutal text-muted">
               {r.label}
@@ -170,7 +170,7 @@ function TasteSignal() {
     : "#";
 
   return (
-    <article className="signal-card relative border border-[#2a2a2a] bg-dark-gray/40 p-6 transition-colors duration-500 hover:border-[#3a3a40]">
+    <article className="signal-card relative panel-chrome p-6">
       <p className="section-label">Taste signal</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         Find your frequency
@@ -198,7 +198,7 @@ function TasteSignal() {
       </div>
 
       {result ? (
-        <div className="mt-8 border-t border-[#222] pt-6">
+        <div className="mt-8 border-t border-white/10 pt-6">
           <p className="font-mono text-[10px] tracking-brutal text-muted">
             You are
           </p>
@@ -229,7 +229,7 @@ function TasteSignal() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={mailto}
-              className="border border-[#3a3a40] bg-void/60 px-5 py-3 font-mono text-xs tracking-brutal text-bone transition-all duration-300 hover:border-[#4b6c82] hover:text-[#BFEFFF]"
+              className="btn-ghost px-5 py-3 font-mono text-xs tracking-brutal"
             >
               Send me your result →
             </a>
@@ -244,7 +244,7 @@ function TasteSignal() {
                   setCopied(false);
                 }
               }}
-              className="border border-[#2a2a2a] px-5 py-3 font-mono text-xs tracking-brutal text-muted transition-all duration-300 hover:border-[#3a3a40] hover:text-bone"
+              className="chip px-5 py-3 font-mono text-xs tracking-brutal text-muted"
             >
               {copied ? "Copied ✓" : "Copy my signal"}
             </button>
@@ -281,11 +281,11 @@ function Question({
               key={o.label}
               type="button"
               onClick={() => onSelect(o.label)}
-              className={`border px-3 py-2.5 text-left font-mono text-xs tracking-brutal transition-all duration-300 ${
-                active
-                  ? "border-[#4b6c82] bg-[#0f1620] text-[#BFEFFF]"
-                  : "border-[#2a2a2a] text-muted hover:border-[#3a3a40] hover:text-bone"
-              }`}
+              className={`px-3 py-2.5 text-left font-mono text-xs tracking-brutal ${
+              active
+                ? "chip chip-on"
+                : "chip text-muted"
+            }`}
             >
               {o.label}
             </button>
@@ -318,16 +318,16 @@ function SignalGenerator() {
   const match = Math.round(60 + (100 - Math.abs(50 - warmth) / 2) * 0.2);
 
   return (
-    <article className="signal-card relative border border-[#2a2a2a] bg-dark-gray/40 p-6 transition-colors duration-500 hover:border-[#3a3a40]">
+    <article className="signal-card relative panel-chrome p-6">
       <p className="section-label">Signal generator</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         Tune a visual signal
       </h3>
 
       <div
-        className="relative mt-6 aspect-[4/3] overflow-hidden border border-[#222]"
+        className="relative mt-6 aspect-[4/3] overflow-hidden rounded-xl border border-white/10"
         style={{
-          background: `radial-gradient(circle at 28% 22%, rgba(0, 212, 255, ${blue}), transparent 58%), linear-gradient(135deg, rgba(5, 5, 5, 1), rgba(48, 20, 63, ${violet}))`,
+          background: `radial-gradient(circle at 28% 22%, rgba(139, 233, 255, ${blue}), transparent 58%), linear-gradient(135deg, rgba(6, 7, 11, 1), rgba(43, 48, 90, ${violet}))`,
           filter: `contrast(${contrast}) saturate(${saturation})`,
         }}
       >
@@ -400,7 +400,7 @@ function Slider({
         max={100}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-3 w-full accent-[#4b6c82]"
+        className="mt-3 w-full accent-chrome"
         aria-label={label}
       />
     </label>
@@ -448,7 +448,7 @@ function UnderTheHood() {
   ];
 
   return (
-    <article className="signal-card relative border border-[#2a2a2a] bg-dark-gray/40 p-6 transition-colors duration-500 hover:border-[#3a3a40]">
+    <article className="signal-card relative panel-chrome p-6">
       <p className="section-label">Under the hood</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         It runs, not just renders
@@ -456,7 +456,7 @@ function UnderTheHood() {
 
       <div className="mt-6 grid grid-cols-2 gap-4">
         {rows.map((r) => (
-          <div key={r.label} className="border border-[#222] p-3">
+          <div key={r.label} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
             <p className="font-mono text-[10px] tracking-brutal text-muted">
               {r.label}
             </p>
@@ -465,7 +465,7 @@ function UnderTheHood() {
         ))}
       </div>
 
-      <pre className="mt-6 overflow-x-auto border border-[#222] bg-[#080808] p-4 font-mono text-[10px] leading-relaxed text-bone/70">
+      <pre className="mt-6 overflow-x-auto rounded-lg border border-white/10 bg-black/40 p-4 font-mono text-[10px] leading-relaxed text-bone/70">
         <code>{`useFrame(({ camera, clock }) => {
   const t = clock.getElapsedTime();
   const targetZ = 9 - dollyRef.current;
@@ -502,7 +502,7 @@ function OpenChannel() {
   )}&body=${encodeURIComponent(body)}`;
 
   return (
-    <article className="signal-card relative border border-[#2a2a2a] bg-dark-gray/40 p-6 transition-colors duration-500 hover:border-[#3a3a40] lg:col-span-2">
+    <article className="signal-card relative panel-chrome p-6 lg:col-span-2">
       <p className="section-label">Open channel</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         Skip the awkward opener
@@ -520,10 +520,8 @@ function OpenChannel() {
                 key={i}
                 type="button"
                 onClick={() => setIntent(i)}
-                className={`border px-3 py-2 font-mono text-[10px] tracking-brutal transition-all duration-300 ${
-                  intent === i
-                    ? "border-[#4b6c82] bg-[#0f1620] text-[#BFEFFF]"
-                    : "border-[#2a2a2a] text-muted hover:border-[#3a3a40] hover:text-bone"
+                className={`px-3 py-2 font-mono text-[10px] tracking-brutal ${
+                  intent === i ? "chip chip-on" : "chip text-muted"
                 }`}
               >
                 {i}
@@ -538,10 +536,8 @@ function OpenChannel() {
                 key={v}
                 type="button"
                 onClick={() => setVibe(v)}
-                className={`border px-3 py-2 font-mono text-[10px] tracking-brutal transition-all duration-300 ${
-                  vibe === v
-                    ? "border-[#4b6c82] bg-[#0f1620] text-[#BFEFFF]"
-                    : "border-[#2a2a2a] text-muted hover:border-[#3a3a40] hover:text-bone"
+                className={`px-3 py-2 font-mono text-[10px] tracking-brutal ${
+                  vibe === v ? "chip chip-on" : "chip text-muted"
                 }`}
               >
                 {v}
@@ -560,11 +556,11 @@ function OpenChannel() {
             onChange={(e) => setMessage(e.target.value)}
             rows={5}
             placeholder="Write one honest sentence."
-            className="mt-3 w-full resize-none border border-[#2a2a2a] bg-transparent p-4 font-mono text-xs tracking-brutal text-bone placeholder:text-muted focus:border-[#3a3a40] focus:outline-none"
+            className="input-chrome mt-3 w-full resize-none p-4 font-mono text-xs tracking-brutal"
           />
           <a
             href={href}
-            className="mt-4 inline-block w-max border border-[#3a3a40] bg-void/60 px-6 py-3 font-mono text-xs tracking-brutal text-bone transition-all duration-300 hover:border-[#4b6c82] hover:text-[#BFEFFF]"
+            className="btn-ghost mt-4 inline-block w-max px-6 py-3 font-mono text-xs tracking-brutal"
           >
             Open mail client →
           </a>

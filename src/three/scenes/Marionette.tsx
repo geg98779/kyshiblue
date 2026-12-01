@@ -81,7 +81,7 @@ const GLASS_SHELL = {
   clearcoat: 1,
   clearcoatRoughness: 0.14,
   envMapIntensity: 2.6,
-  emissive: "#33294E",
+  emissive: "#2A3158",
   emissiveIntensity: 0.4,
   side: THREE.DoubleSide,
   depthWrite: false,
@@ -97,7 +97,7 @@ const GLASS_BODY = {
 // 关节「灵魂珠」：超亮自发光，是画面里的点睛光点
 const BALL = {
   color: "#EDEAE2",
-  emissive: "#8A5AC8",
+  emissive: "#6C7BFF",
   emissiveIntensity: 2.2,
   toneMapped: false,
 } as const;
@@ -193,9 +193,9 @@ export default function Marionette({
         {/* 灵魂核心 —— 透过玻璃躯干散出的光 */}
         <mesh ref={coreRef} position={[0, 0.42, 0.44]} renderOrder={5}>
           <sphereGeometry args={[0.2, 20, 16]} />
-          <meshBasicMaterial color="#B99FE8" toneMapped={false} transparent opacity={0.95} />
+          <meshBasicMaterial color="#A9B6FF" toneMapped={false} transparent opacity={0.95} />
         </mesh>
-        <pointLight ref={coreLight} position={[0, 0.42, 0.5]} color="#8A5AC8" intensity={5} distance={4.5} />
+        <pointLight ref={coreLight} position={[0, 0.42, 0.5]} color="#6C7BFF" intensity={5} distance={4.5} />
       </group>
 
       {/* 提线：上端固定，下端每帧跟随摆动中的关节 */}

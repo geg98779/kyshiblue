@@ -41,7 +41,7 @@ export default function NotFound() {
       >
         <Link
           href="/"
-          className="border border-[#3a3a40] bg-void/40 px-8 py-3 font-mono text-xs tracking-brutal text-bone transition-all duration-500 hover:bg-[#2a2a2e]"
+          className="btn-ghost px-8 py-3 font-mono text-xs tracking-brutal"
         >
           ← Back to the gate
         </Link>

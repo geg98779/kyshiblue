@@ -2,16 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   KYSHIBLUE — 液态金属 (Chrome / Liquid Metal) 设计系统
+   冰蓝 × 靛蓝 × 金属渐变字 × 玻璃描边，无高饱和红紫
+   ============================================================ */
+
 :root {
   --font-display: "Arial Black", "Helvetica Neue", sans-serif;
   --font-body: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Courier New", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", monospace;
 
-  --void: #050505;
-  --accent: #2a2a2e;
-  --violet: #30143f;
-  --chrome: #a8a8ad;
-  --bone: #e8e4dc;
+  /* 夜空底色：深蓝黑 + 冰蓝/靛蓝氛围光 */
+  --void: #06070b;
+  --ink: #ececf1;
+  --ink-2: #b9bcc8;
+  --muted: #7d8292;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --ice: #8be9ff;
+  --indigo: #6c7bff;
 }
 
 html {
@@ -20,30 +29,35 @@ html {
 
 body {
   background-color: var(--void);
-  color: var(--bone);
+  background-image:
+    radial-gradient(60% 50% at 15% 0%, rgba(139, 233, 255, 0.1), transparent 60%),
+    radial-gradient(50% 40% at 90% 10%, rgba(108, 123, 255, 0.12), transparent 65%);
+  background-attachment: fixed;
+  color: var(--ink);
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--bone);
+  background: rgba(139, 233, 255, 0.28);
+  color: #ffffff;
 }
 
-/* Custom scrollbar — thin, chrome on void */
+/* Custom scrollbar — thin glass on night */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0a0c12;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border: 1px solid #171717;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: rgba(139, 233, 255, 0.45);
 }
 
 @layer components {
@@ -55,8 +69,205 @@ body {
     @apply font-mono text-xs tracking-brutal text-muted;
   }
 
-  .brutal-border {
-    @apply border border-[#2a2a2a];
+  /* ── 金属渐变字 ── */
+  .metal-text,
+  .metal-static {
+    background: linear-gradient(
+      175deg,
+      #ffffff 0%,
+      #d6dbe4 22%,
+      #7c8496 46%,
+      #eef1f6 50%,
+      #98a0b2 64%,
+      #f6f7fa 100%
+    );
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .metal-text {
+    animation: metal-sheen 7s ease-in-out infinite;
+  }
+
+  /* 冰蓝 → 靛蓝 渐变字 */
+  .accent-gradient {
+    background: linear-gradient(90deg, var(--ice), var(--indigo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ── 玻璃描边按钮（次级） ── */
+  .btn-ghost {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(rgba(10, 12, 18, 0.6), rgba(10, 12, 18, 0.6)) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.08) 35%, rgba(139, 233, 255, 0.35)) border-box;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: color 0.35s, box-shadow 0.35s, transform 0.35s;
+  }
+
+  .btn-ghost:hover {
+    color: #aee9ff;
+    box-shadow: 0 10px 30px -12px rgba(139, 233, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* ── 金属实体按钮（主行动） ── */
+  .btn-metal {
+    border-radius: 999px;
+    color: #0b0d14;
+    background: linear-gradient(180deg, #f6f7fa 0%, #c9cfd9 45%, #8e96a8 50%, #d6dbe4 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 10px 30px -10px rgba(139, 233, 255, 0.5);
+    transition: filter 0.35s, transform 0.35s, box-shadow 0.35s;
+  }
+
+  .btn-metal:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 14px 40px -10px rgba(139, 233, 255, 0.6);
+  }
+
+  /* ── 玻璃药丸 chip ── */
+  .chip {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)) border-box;
+    transition: color 0.3s, box-shadow 0.3s;
+  }
+
+  .chip:hover {
+    color: var(--ink);
+    box-shadow: 0 6px 20px -12px rgba(139, 233, 255, 0.4);
+  }
+
+  .chip-on {
+    color: #0b0d14;
+    font-weight: 700;
+    background:
+      linear-gradient(135deg, rgba(139, 233, 255, 0.92), rgba(108, 123, 255, 0.78)) padding-box,
+      linear-gradient(135deg, rgba(139, 233, 255, 1), rgba(108, 123, 255, 0.8)) border-box;
+    box-shadow: 0 6px 20px -10px rgba(139, 233, 255, 0.6);
+  }
+
+  .chip-on:hover {
+    color: #0b0d14;
+    box-shadow: 0 8px 24px -10px rgba(139, 233, 255, 0.7);
+  }
+
+  /* ── 玻璃面板 ── */
+  .panel-chrome {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background:
+      linear-gradient(rgba(12, 14, 20, 0.85), rgba(12, 14, 20, 0.85)) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06) 40%, rgba(139, 233, 255, 0.28)) border-box;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: box-shadow 0.5s;
+  }
+
+  .panel-chrome:hover {
+    box-shadow: 0 20px 60px -30px rgba(139, 233, 255, 0.3);
+  }
+
+  /* ── 专辑封面玻璃框 + 高光扫过 ── */
+  .cover-chrome {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background:
+      linear-gradient(var(--void), var(--void)) padding-box,
+      linear-gradient(140deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 35%, rgba(139, 233, 255, 0.35)) border-box;
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9);
+    transition: box-shadow 0.5s;
+  }
+
+  .cover-chrome:hover {
+    box-shadow:
+      0 0 0 1px rgba(139, 233, 255, 0.35),
+      0 30px 70px -24px rgba(139, 233, 255, 0.35);
+  }
+
+  .cover-chrome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .group:hover .cover-chrome::after {
+    transform: translateX(120%);
+  }
+
+  /* ── 输入框 ── */
+  .input-chrome {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .input-chrome:focus {
+    border-color: rgba(139, 233, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(139, 233, 255, 0.12);
+    outline: none;
+  }
+
+  .input-chrome::placeholder {
+    color: var(--muted);
+  }
+
+  /* ── 导航底部渐变光线 ── */
+  .nav-line {
+    border-bottom: 1px solid transparent;
+    background:
+      linear-gradient(rgba(6, 7, 11, 0.72), rgba(6, 7, 11, 0.72)) padding-box,
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28) 30%, rgba(139, 233, 255, 0.3) 55%, rgba(108, 123, 255, 0.22) 75%, transparent) border-box;
+  }
+
+  /* ── 列表行：悬浮左侧冰蓝光线 ── */
+  .row-chrome {
+    position: relative;
+    transition: border-color 0.3s, background 0.3s, padding 0.3s;
+  }
+
+  .row-chrome::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--ice), var(--indigo));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s;
+  }
+
+  .row-chrome:hover::before {
+    transform: scaleY(1);
   }
 
   /* Gate — 错落双行大字 */
@@ -65,25 +276,35 @@ body {
   }
 
   .gate-word-solid {
-    color: #e8e8e8;
-    -webkit-text-stroke: 0 transparent;
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+    background: linear-gradient(175deg, #ffffff 0%, #d6dbe4 22%, #7c8496 46%, #eef1f6 50%, #98a0b2 64%, #f6f7fa 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: metal-sheen 7s ease-in-out infinite;
+    transition: -webkit-text-stroke 0.5s ease, -webkit-text-fill-color 0.5s ease;
   }
 
   .gate-word-hollow {
-    color: rgba(12, 28, 42, 0.58);
-    -webkit-text-stroke: 1.8px rgba(232, 228, 220, 0.85);
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+    color: transparent;
+    -webkit-text-fill-color: rgba(8, 12, 22, 0.9);
+    -webkit-text-stroke: 1.8px rgba(214, 222, 236, 0.88);
+    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease, -webkit-text-fill-color 0.5s ease;
   }
 
   .gate-title:hover .gate-word-solid {
-    color: rgba(12, 28, 42, 0.58);
-    -webkit-text-stroke: 1.8px rgba(232, 228, 220, 0.78);
+    -webkit-text-fill-color: rgba(8, 12, 22, 0.9);
+    -webkit-text-stroke: 1.8px rgba(214, 222, 236, 0.78);
   }
 
   .gate-title:hover .gate-word-hollow {
-    color: #e8e8e8;
+    -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 0 transparent;
+    background: linear-gradient(175deg, #ffffff 0%, #d6dbe4 22%, #7c8496 46%, #eef1f6 50%, #98a0b2 64%, #f6f7fa 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .gate-line-two {
@@ -97,26 +318,26 @@ body {
   /* Gate — 幽蓝氛围 */
   .gate-aurora {
     background:
-      radial-gradient(62% 44% at 16% 100%, rgba(0, 212, 255, 0.16), transparent 62%),
-      radial-gradient(48% 40% at 88% 12%, rgba(26, 58, 92, 0.32), transparent 68%);
+      radial-gradient(62% 44% at 16% 100%, rgba(139, 233, 255, 0.14), transparent 62%),
+      radial-gradient(48% 40% at 88% 12%, rgba(108, 123, 255, 0.2), transparent 68%);
   }
 
   .gate-logo {
-    font-family: "JetBrains Mono", "Cascadia Mono", "Courier New", monospace;
+    font-family: var(--font-mono);
     letter-spacing: 0.32em;
   }
 
   .lyric-line {
-    color: rgba(232, 228, 220, 0.52);
+    color: rgba(236, 236, 241, 0.52);
     transform: translateX(0);
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease, text-shadow 0.4s ease;
   }
 
   .lyric-line:hover,
   .lyric-line:focus-visible {
-    color: #bfefff;
+    color: #aee9ff;
     transform: translateX(0.6rem);
-    text-shadow: 0 0 24px rgba(0, 212, 255, 0.28);
+    text-shadow: 0 0 24px rgba(139, 233, 255, 0.35);
     outline: none;
   }
 
@@ -127,7 +348,7 @@ body {
   }
 
   .intro-eyebrow:hover {
-    color: #bfefff;
+    color: #aee9ff;
     letter-spacing: 0.2em;
   }
 
@@ -142,37 +363,48 @@ body {
   }
 
   .intro-outline {
-    -webkit-text-stroke: 1.6px rgba(232, 228, 220, 0.82);
-    color: rgba(12, 28, 42, 0.55);
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+    color: transparent;
+    -webkit-text-fill-color: rgba(8, 12, 22, 0.9);
+    -webkit-text-stroke: 1.6px rgba(214, 222, 236, 0.85);
+    transition: -webkit-text-fill-color 0.5s ease, -webkit-text-stroke 0.5s ease;
   }
 
   .intro-solid {
-    color: #e8e8e8;
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+    background: linear-gradient(175deg, #ffffff 0%, #d6dbe4 22%, #7c8496 46%, #eef1f6 50%, #98a0b2 64%, #f6f7fa 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: metal-sheen 7s ease-in-out infinite;
+    transition: -webkit-text-stroke 0.5s ease, -webkit-text-fill-color 0.5s ease;
   }
 
   .intro-heading:hover .intro-outline {
-    color: #e8e8e8;
+    -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 0 transparent;
+    background: linear-gradient(175deg, #ffffff 0%, #d6dbe4 22%, #7c8496 46%, #eef1f6 50%, #98a0b2 64%, #f6f7fa 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .intro-heading:hover .intro-solid {
-    color: rgba(12, 28, 42, 0.55);
-    -webkit-text-stroke: 1.6px rgba(232, 228, 220, 0.78);
+    -webkit-text-fill-color: rgba(8, 12, 22, 0.9);
+    -webkit-text-stroke: 1.6px rgba(214, 222, 236, 0.78);
   }
 
   .intro-description {
-    border-left: 2px solid #2a2a2e;
+    border-left: 2px solid rgba(255, 255, 255, 0.18);
     padding-left: 1.25rem;
     transform: translateX(0);
     transition: color 0.5s ease, border-color 0.5s ease, background-color 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .intro-description:hover {
-    color: #cfd4da;
-    border-color: #4b6c82;
-    background-color: rgba(0, 212, 255, 0.04);
+    color: var(--ink-2);
+    border-color: rgba(139, 233, 255, 0.5);
+    background-color: rgba(139, 233, 255, 0.04);
     transform: translateX(0.4rem);
   }
 
@@ -182,7 +414,7 @@ body {
   }
 
   .intro-link:hover {
-    color: #bfefff;
+    color: #aee9ff;
     transform: translateX(0.5rem);
   }
 }
@@ -217,8 +449,18 @@ body {
   }
 
   .text-stroke {
-    -webkit-text-stroke: 1px rgba(232, 228, 220, 0.55);
+    -webkit-text-stroke: 1.5px rgba(214, 222, 236, 0.75);
     color: transparent;
+  }
+}
+
+@keyframes metal-sheen {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 0 100%;
   }
 }
 
@@ -232,8 +474,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .grain::after,
-  .scanlines::before {
-    animation: none;
+  .scanlines::before,
+  .metal-text,
+  .gate-word-solid,
+  .intro-solid {
+    animation: none !important;
   }
   html {
     scroll-behavior: auto;

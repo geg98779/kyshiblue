@@ -30,7 +30,7 @@ export default function ArchiveScene({
       dpr={[1, 1.5]}
       camera={{ position: [0, 0.4, 9], fov: 55 }}
       gl={{ antialias: true, alpha: false }}
-      style={{ background: "#050505" }}
+      style={{ background: "#06070b" }}
       onWheel={(e) => {
         dollyRef.current = THREE.MathUtils.clamp(
           dollyRef.current + e.deltaY * 0.008,
@@ -39,7 +39,7 @@ export default function ArchiveScene({
         );
       }}
     >
-      <fog attach="fog" args={["#050505", 8, 34]} />
+      <fog attach="fog" args={["#06070b", 8, 34]} />
       <ArchiveContent
         albums={albums}
         onHover={onHover}
@@ -134,7 +134,7 @@ function ArchiveContent({
       <ambientLight intensity={0.1} />
       {/* 中性冷白主光 + 深紫氛围，不叠红色 */}
       <spotLight position={[-8, 9, 2]} angle={0.55} penumbra={0.9} color="#d8d8dd" intensity={90} distance={45} />
-      <spotLight position={[8, 6, -8]} angle={0.6} penumbra={1} color="#30143F" intensity={55} distance={45} />
+      <spotLight position={[8, 6, -8]} angle={0.6} penumbra={1} color="#2A3560" intensity={55} distance={45} />
 
       {albums.map((album, i) => (
         <AlbumSlab
@@ -151,7 +151,7 @@ function ArchiveContent({
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -4.2, -8]}>
         <planeGeometry args={[90, 90]} />
-        <meshStandardMaterial color="#090909" metalness={0.9} roughness={0.3} envMapIntensity={0.5} />
+        <meshStandardMaterial color="#0a0c12" metalness={0.9} roughness={0.3} envMapIntensity={0.5} />
       </mesh>
 
       <ArchiveDust />
@@ -160,7 +160,7 @@ function ArchiveContent({
         <group>
           <Lightformer intensity={3} color="#A8A8AD" position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 10, 1]} />
           <Lightformer intensity={1.2} color="#A8A8AD" position={[-6, 1, -2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 3, 1]} />
-          <Lightformer intensity={0.8} color="#30143F" position={[6, 0, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 3, 1]} />
+          <Lightformer intensity={0.8} color="#3A4670" position={[6, 0, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 3, 1]} />
         </group>
       </Environment>
     </group>
@@ -354,7 +354,7 @@ function ArchiveDust() {
       </bufferGeometry>
       <pointsMaterial
         size={0.03}
-        color="#A8A8AD"
+        color="#9FB4C8"
         transparent
         opacity={0.4}
         sizeAttenuation

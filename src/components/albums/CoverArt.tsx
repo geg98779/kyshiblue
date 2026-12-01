@@ -31,7 +31,7 @@ export default function CoverArt({
           className="absolute inset-0 h-full w-full object-cover"
         />
         {/* 暗角，融入整体暗黑科技氛围 */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_60%,rgba(5,5,5,0.35)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_60%,rgba(6,7,11,0.35)_100%)]" />
       </div>
     );
   }
@@ -128,7 +128,7 @@ export default function CoverArt({
       </div>
 
       {/* 暗角 */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(5,5,5,0.55)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(6,7,11,0.55)_100%)]" />
     </div>
   );
 }

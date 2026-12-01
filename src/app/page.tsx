@@ -65,7 +65,7 @@ export default function Home() {
           </div>
           <Link
             href="/music"
-            className="hidden font-mono text-xs tracking-brutal text-muted transition-colors hover:text-bone md:block"
+            className="hidden font-mono text-xs tracking-brutal text-muted transition-colors hover:text-chrome md:block"
           >
             Enter the archive →
           </Link>
@@ -79,7 +79,7 @@ export default function Home() {
 
       {/* 中文说唱专区 */}
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="mb-10 flex items-end justify-between border-l-2 border-[#3a3a40] pl-5">
+        <div className="mb-10 flex items-end justify-between border-l-2 border-chrome/40 pl-5">
           <div>
             <p className="section-label">Mandarin rap / 中文说唱</p>
             <h2 className="display-title mt-4 text-3xl md:text-5xl">
@@ -88,7 +88,7 @@ export default function Home() {
           </div>
           <Link
             href="/music"
-            className="hidden font-mono text-xs tracking-brutal text-muted transition-colors hover:text-bone md:block"
+            className="hidden font-mono text-xs tracking-brutal text-muted transition-colors hover:text-chrome md:block"
           >
             All records →
           </Link>
@@ -101,21 +101,21 @@ export default function Home() {
       </section>
 
       {/* Favorite Tracks */}
-      <section className="border-y border-[#1a1a1a] bg-dark-gray/40">
+      <section className="border-y border-white/10 bg-dark-gray/40">
         <div className="mx-auto max-w-7xl px-6 py-20">
           <p className="section-label">On repeat</p>
           <h2 className="display-title mt-4 text-3xl md:text-5xl">循环单曲</h2>
-          <ul className="mt-10 divide-y divide-[#222]">
+          <ul className="mt-10 divide-y divide-white/10">
             {tracks.map((t, i) => (
               <li key={t.slug}>
                 <Link
                   href={t.album ? `/music/albums/${t.album}` : "/music/tracks"}
-                  className="group flex items-baseline gap-6 py-4 transition-colors"
+                  className="row-chrome group flex items-baseline gap-6 py-4"
                 >
                   <span className="font-mono text-xs text-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-lg tracking-wide text-bone md:text-2xl">
+                  <span className="font-display text-lg tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-2xl">
                     {t.title}
                   </span>
                   <span className="hidden font-mono text-xs text-muted md:inline">
@@ -135,14 +135,14 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <p className="section-label">The pantheon</p>
         <h2 className="display-title mt-4 text-3xl md:text-5xl">音乐人神殿</h2>
-        <div className="mt-10 grid grid-cols-2 gap-px bg-[#1f1f1f] md:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-px bg-white/10 md:grid-cols-5">
           {pantheon.map((a) => (
             <Link
               key={a.slug}
               href={`/music/artists/${a.slug}`}
               className="group bg-void p-6 transition-colors duration-500 hover:bg-white/5"
             >
-              <p className="font-display text-sm tracking-wide text-bone">
+              <p className="font-display text-sm tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome">
                 {a.name}
               </p>
               <p className="mt-2 font-mono text-[10px] tracking-brutal text-muted">

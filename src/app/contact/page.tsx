@@ -44,12 +44,12 @@ export default function ContactPage() {
             href={c.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col gap-2 border border-transparent border-b-[#1f1f1f] py-8 transition-all duration-300 hover:border-[#2a2a2a] hover:bg-dark-gray/50 hover:px-6 md:flex-row md:items-baseline md:gap-10"
+            className="row-chrome group flex flex-col gap-2 border-b border-white/10 py-8 pl-6 transition-all duration-300 hover:bg-white/[0.03] hover:pl-8 md:flex-row md:items-baseline md:gap-10"
           >
             <span className="w-40 shrink-0 font-mono text-xs tracking-brutal text-bone">
               {c.label}
             </span>
-            <span className="font-display text-2xl tracking-wide text-bone md:text-4xl">
+            <span className="font-display text-2xl tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-4xl">
               {c.value}
             </span>
             <span className="font-mono text-xs text-muted md:ml-auto">{c.note}</span>

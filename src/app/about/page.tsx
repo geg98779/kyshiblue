@@ -25,7 +25,7 @@ export default function AboutPage() {
 
       <div className="mt-16 grid gap-16 lg:grid-cols-2">
         <section>
-          <h2 className="font-mono text-xs tracking-brutal text-bone">
+          <h2 className="font-mono text-xs tracking-brutal text-chrome">
             The manifesto
           </h2>
           <div className="mt-6 space-y-6 text-lg leading-relaxed text-bone/85">
@@ -44,7 +44,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-mono text-xs tracking-brutal text-bone">
+          <h2 className="font-mono text-xs tracking-brutal text-chrome">
             My music taste
           </h2>
           <div className="mt-6 space-y-4 text-muted">
@@ -63,20 +63,20 @@ export default function AboutPage() {
       </div>
 
       <section className="mt-24">
-        <h2 className="font-mono text-xs tracking-brutal text-bone">
+        <h2 className="font-mono text-xs tracking-brutal text-chrome">
           Five identities
         </h2>
-        <div className="mt-8 grid gap-px bg-[#1f1f1f] md:grid-cols-5">
+        <div className="mt-8 grid gap-px bg-white/10 md:grid-cols-5">
           {identities.map((i) => (
-            <div key={i.tag} className="bg-void p-6 transition-colors duration-500 hover:bg-white/5">
-              <p className="font-display text-sm tracking-wide text-bone">{i.tag}</p>
+            <div key={i.tag} className="group bg-void p-6 transition-colors duration-500 hover:bg-white/5">
+              <p className="font-display text-sm tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome">{i.tag}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{i.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-24 border border-[#222] p-10 md:p-16">
+      <section className="panel-chrome mt-24 p-10 md:p-16">
         <p className="section-label">Creative direction</p>
         <h2 className="display-title mt-6 text-3xl md:text-5xl">
           Code. Music. Culture. Life.

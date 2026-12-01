@@ -20,9 +20,9 @@ export default function GateScene({
       dpr={[1, 1.75]}
       camera={{ position: [0, 0.4, 16], fov: 50 }}
       gl={{ antialias: true, alpha: false }}
-      style={{ background: "#050505" }}
+      style={{ background: "#06070b" }}
     >
-      <fog attach="fog" args={["#050505", 10, 34]} />
+      <fog attach="fog" args={["#06070b", 10, 34]} />
       <SceneContent progressRef={progressRef} />
     </Canvas>
   );
@@ -117,12 +117,12 @@ function SceneContent({
         position={[7, 5, -2]}
         angle={0.6}
         penumbra={1}
-        color="#1A3A5C"
+        color="#3A4670"
         intensity={90}
         distance={40}
       />
-      <pointLight position={[0, -4, 6]} color="#00D4FF" intensity={18} distance={22} />
-      <pointLight position={[0, -1.5, 7]} color="#1A3A5C" intensity={24} distance={24} />
+      <pointLight position={[0, -4, 6]} color="#7DDFFF" intensity={18} distance={22} />
+      <pointLight position={[0, -1.5, 7]} color="#3A4670" intensity={24} distance={24} />
 
       {/* 主角：抽象 Chrome 雕塑，恢复最初的品牌符号 */}
       <Float speed={1.15} rotationIntensity={0.12} floatIntensity={0.45} floatingRange={[-0.16, 0.16]}>
@@ -184,8 +184,8 @@ function SceneContent({
         <group>
           <Lightformer intensity={5} color="#E8E4DC" position={[0, 6, 1]} rotation={[Math.PI / 2, 0, 0]} scale={[12, 12, 1]} />
           <Lightformer intensity={2.5} color="#C9C9CF" position={[-5, 2, -1]} rotation={[0, Math.PI / 2, 0]} scale={[8, 3, 1]} />
-          <Lightformer intensity={1.5} color="#1A3A5C" position={[5, 1, 1]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 3, 1]} />
-          <Lightformer intensity={0.9} color="#00D4FF" position={[0, -2, 5]} scale={[6, 2, 1]} />
+          <Lightformer intensity={1.5} color="#3A4670" position={[5, 1, 1]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 3, 1]} />
+          <Lightformer intensity={0.9} color="#7DDFFF" position={[0, -2, 5]} scale={[6, 2, 1]} />
         </group>
       </Environment>
     </group>

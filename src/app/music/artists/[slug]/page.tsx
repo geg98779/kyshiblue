@@ -39,12 +39,12 @@ export default function ArtistDetailPage({
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-32">
       <Link
         href="/music/artists"
-        className="font-mono text-xs tracking-brutal text-muted transition-colors hover:text-bone"
+        className="font-mono text-xs tracking-brutal text-muted transition-colors hover:text-chrome"
       >
         ← All artists
       </Link>
 
-      <header className="mt-10 border-b border-[#1f1f1f] pb-12">
+      <header className="mt-10 border-b border-white/10 pb-12">
         <p className="section-label">
           {artist.role} · {artist.origin}
         </p>
@@ -53,7 +53,7 @@ export default function ArtistDetailPage({
           {artist.genres.map((g) => (
             <span
               key={g}
-              className="border border-[#2a2a2a] px-3 py-1 font-mono text-[10px] tracking-brutal text-muted"
+              className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] tracking-brutal text-muted"
             >
               {(getGenre(g)?.name ?? g)}
             </span>
@@ -70,7 +70,7 @@ export default function ArtistDetailPage({
           <h2 className="font-mono text-xs tracking-brutal text-bone">
             我的评价
           </h2>
-          <blockquote className="mt-4 border-l-2 border-[#3a3a40] pl-5 text-lg italic leading-relaxed text-muted">
+          <blockquote className="mt-4 border-l-2 border-chrome/40 pl-5 text-lg italic leading-relaxed text-muted">
             “{artist.verdict}”
           </blockquote>
         </section>
@@ -84,7 +84,7 @@ export default function ArtistDetailPage({
           {artist.essentialTracks.map((t) => (
             <li
               key={t}
-              className="border border-[#2a2a2a] px-4 py-2 font-mono text-xs tracking-brutal text-bone/80"
+              className="rounded-full border border-white/10 px-4 py-2 font-mono text-xs tracking-brutal text-bone/80 transition-colors hover:border-chrome/40 hover:text-chrome"
             >
               {t}
             </li>
@@ -112,7 +112,7 @@ export default function ArtistDetailPage({
           </h2>
           <ul className="mt-6 space-y-4">
             {archiveTracks.map((t) => (
-              <li key={t.slug} className="border-l-2 border-[#3a3a40] pl-4">
+              <li key={t.slug} className="border-l-2 border-chrome/40 pl-4">
                 <p className="font-display text-sm tracking-wide text-bone">
                   {t.title}
                   <span className="ml-3 font-mono text-[10px] text-muted">{t.year}</span>

@@ -39,21 +39,19 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-[#1f1f1f] bg-void/85 backdrop-blur-md"
-          : "bg-transparent"
+        scrolled ? "nav-line backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="gate-logo text-[15px] text-bone/75 transition-colors duration-300 hover:text-bone"
+          className="gate-logo metal-text text-[15px] transition-opacity duration-300 hover:opacity-80"
         >
           KYSHIBLUE
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {links.map((l) => {
             const active =
               l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
@@ -61,8 +59,10 @@ export default function Navbar() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={`font-mono text-xs tracking-brutal transition-colors duration-300 ${
-                    active ? "text-bone" : "text-muted hover:text-bone"
+                  className={`block rounded-full px-3 py-1.5 font-mono text-xs tracking-brutal transition-all duration-300 ${
+                    active
+                      ? "bg-white/[0.07] text-bone"
+                      : "text-muted hover:bg-white/[0.05] hover:text-bone"
                   }`}
                 >
                   {l.label}
@@ -93,7 +93,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-b border-[#1f1f1f] bg-void/95 backdrop-blur-md transition-all duration-500 md:hidden ${
+        className={`overflow-hidden border-b border-white/10 bg-void/95 backdrop-blur-md transition-all duration-500 md:hidden ${
           open ? "max-h-96" : "max-h-0"
         }`}
       >

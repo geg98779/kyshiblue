@@ -44,7 +44,7 @@ export default function AlbumDetailPage({
       {/* 返回 */}
       <Link
         href="/music"
-        className="font-mono text-xs tracking-brutal text-muted transition-colors hover:text-bone"
+        className="font-mono text-xs tracking-brutal text-muted transition-colors hover:text-chrome"
       >
         ← Back to the archive
       </Link>
@@ -52,7 +52,7 @@ export default function AlbumDetailPage({
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* 封面 */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="border border-[#222] shadow-[0_0_80px_rgba(0,0,0,0.6)]">
+          <div className="cover-chrome shadow-[0_0_80px_rgba(0,0,0,0.6)]">
             <CoverArt cover={album.cover} coverImage={album.coverImage} title={album.title} artistName={album.artistName} />
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -95,7 +95,7 @@ export default function AlbumDetailPage({
               return (
                 <span
                   key={g}
-                  className="border border-[#2a2a2a] px-3 py-1 font-mono text-[10px] tracking-brutal text-muted"
+                  className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] tracking-brutal text-muted"
                 >
                   {(genre?.name ?? g)}
                 </span>
@@ -116,7 +116,7 @@ export default function AlbumDetailPage({
               {album.favoriteTracks.map((t) => (
                 <li
                   key={t}
-                  className="flex items-center gap-3 border-b border-[#1f1f1f] pb-2 text-bone/80"
+                  className="flex items-center gap-3 border-b border-white/10 pb-2 text-bone/80"
                 >
                   <span className="h-1 w-1 bg-bone" />
                   {t}
@@ -129,7 +129,7 @@ export default function AlbumDetailPage({
             <Section title="档案中的单曲笔记">
               <ul className="space-y-4">
                 {albumTracks.map((t) => (
-                  <li key={t.slug} className="border-l-2 border-[#3a3a40] pl-4">
+                  <li key={t.slug} className="border-l-2 border-chrome/40 pl-4">
                     <p className="font-display text-sm tracking-wide text-bone">
                       {t.title}
                     </p>
@@ -175,7 +175,7 @@ function ExtLink({ href, children }: { href: string; children: React.ReactNode }
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="border border-[#2a2a2a] px-4 py-2 font-mono text-xs tracking-brutal text-muted transition-colors hover:border-[#3a3a40] hover:text-bone"
+      className="btn-ghost px-4 py-2 font-mono text-xs tracking-brutal"
     >
       {children}
     </a>
