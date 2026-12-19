@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import EqBars from "@/components/music/EqBars";
 import type { Track } from "@/types";
 import { genres } from "@/data/genres";
 
@@ -56,8 +57,11 @@ export default function TrackExplorer({ tracks }: { tracks: Track[] }) {
             className="row-chrome group border-b border-white/10 p-5 pl-6 hover:bg-white/[0.03]"
           >
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-              <span className="font-mono text-xs text-muted">
-                {String(i + 1).padStart(2, "0")}
+              <span className="relative inline-flex w-6 shrink-0 items-center font-mono text-xs text-muted">
+                <span className="transition-opacity duration-300 group-hover:opacity-0">{String(i + 1).padStart(2, "0")}</span>
+                <span className="eq-bars absolute left-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <EqBars />
+                </span>
               </span>
               <h2 className="font-display text-xl tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-2xl">
                 {t.title}
@@ -71,7 +75,10 @@ export default function TrackExplorer({ tracks }: { tracks: Track[] }) {
                   {t.albumTitle} →
                 </Link>
               )}
-              <span className="ml-auto font-mono text-xs text-muted">{t.year}</span>
+              <span className="relative ml-auto inline-flex w-16 shrink-0 justify-end font-mono text-xs text-muted">
+                <span className="transition-opacity duration-300 group-hover:opacity-0">{t.year}</span>
+                <span className="absolute right-0 text-chrome opacity-0 transition-opacity duration-300 group-hover:opacity-100">▶ PLAY</span>
+              </span>
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
               {t.feeling}

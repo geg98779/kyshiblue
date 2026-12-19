@@ -8,8 +8,9 @@ const config: Config = {
         void: "#06070B",
         "dark-gray": "#10121A",
         violet: "#1B1E33",
-        chrome: "#8BE9FF",
-        indigo: "#6C7BFF",
+        // 冰蓝：跟随 --ice-rgb（首页 Signal Generator 可实时改写）
+        chrome: "rgb(var(--ice-rgb) / <alpha-value>)",
+        indigo: "rgb(var(--indigo-rgb) / <alpha-value>)",
         bone: "#ECECF1",
         muted: "#7D8292",
       },

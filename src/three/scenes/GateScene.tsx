@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
+import LiquidMetalMaterial from "@/three/materials/LiquidMetalMaterial";
 
 /**
  * THE GATE — 黑暗超现实入口场景
@@ -12,8 +13,11 @@ import * as THREE from "three";
  */
 export default function GateScene({
   progressRef,
+  lost = false,
 }: {
   progressRef: React.MutableRefObject<number>;
+  /** 404 页：雕塑处于扭曲状态，呼吸幅度更大 */
+  lost?: boolean;
 }) {
   return (
     <Canvas
@@ -23,17 +27,20 @@ export default function GateScene({
       style={{ background: "#06070b" }}
     >
       <fog attach="fog" args={["#06070b", 10, 34]} />
-      <SceneContent progressRef={progressRef} />
+      <SceneContent progressRef={progressRef} lost={lost} />
     </Canvas>
   );
 }
 
 function SceneContent({
   progressRef,
+  lost,
 }: {
   progressRef: React.MutableRefObject<number>;
+  lost: boolean;
 }) {
   const worldRef = useRef<THREE.Group>(null);
+  const knotRef = useRef<THREE.Mesh>(null);
   const sculptureRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const keyLight = useRef<THREE.SpotLight>(null);
@@ -127,14 +134,9 @@ function SceneContent({
       {/* 主角：抽象 Chrome 雕塑，恢复最初的品牌符号 */}
       <Float speed={1.15} rotationIntensity={0.12} floatIntensity={0.45} floatingRange={[-0.16, 0.16]}>
         <group ref={sculptureRef} position={[0, 0.35, 0.8]}>
-          <mesh castShadow>
+          <mesh ref={knotRef} castShadow>
             <torusKnotGeometry args={[1.65, 0.5, 220, 36, 2, 3]} />
-            <meshStandardMaterial
-              color="#D8D8DE"
-              metalness={1}
-              roughness={0.12}
-              envMapIntensity={2.4}
-            />
+            <LiquidMetalMaterial targetRef={knotRef} amp={lost ? 0.2 : 0.06} />
           </mesh>
         </group>
       </Float>

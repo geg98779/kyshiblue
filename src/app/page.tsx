@@ -9,6 +9,8 @@ import {
 } from "@/data/albums";
 import { getRecentTracks } from "@/data/tracks";
 import { artists, chineseArtists } from "@/data/artists";
+import CharReveal from "@/components/text/CharReveal";
+import EqBars from "@/components/music/EqBars";
 
 export default function Home() {
   const featured = getFeaturedAlbums();
@@ -30,18 +32,29 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-6 py-28">
         <p className="intro-eyebrow section-label">KYSHIBLUE</p>
         <h2 className="intro-heading display-title mt-6 max-w-4xl text-4xl md:text-6xl">
-          <span className="intro-line">
-            <span className="intro-outline">Sipping </span>
-            <span className="intro-solid">on the blue</span>
-          </span>
-          <span className="intro-line">
-            <span className="intro-solid">Young Kysh </span>
-            <span className="intro-outline">making a move</span>
-          </span>
-          <span className="intro-line">
-            <span className="intro-outline">Make me </span>
-            <span className="intro-solid">outta the hood</span>
-          </span>
+          <CharReveal
+            className="intro-line"
+            segments={[
+              { text: "Sipping ", tone: "outline" },
+              { text: "on the blue", tone: "solid" },
+            ]}
+          />
+          <CharReveal
+            className="intro-line"
+            delay={0.35}
+            segments={[
+              { text: "Young Kysh ", tone: "solid" },
+              { text: "making a move", tone: "outline" },
+            ]}
+          />
+          <CharReveal
+            className="intro-line"
+            delay={0.7}
+            segments={[
+              { text: "Make me ", tone: "outline" },
+              { text: "outta the hood", tone: "solid" },
+            ]}
+          />
         </h2>
         <p className="intro-description mt-8 max-w-2xl text-lg leading-relaxed text-muted">
           KYSHIBLUE is an ever-evolving digital universe. Rooted in Hip-Hop,
@@ -112,8 +125,11 @@ export default function Home() {
                   href={t.album ? `/music/albums/${t.album}` : "/music/tracks"}
                   className="row-chrome group flex items-baseline gap-6 py-4"
                 >
-                  <span className="font-mono text-xs text-muted">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="relative inline-flex w-6 shrink-0 items-center font-mono text-xs text-muted">
+                    <span className="transition-opacity duration-300 group-hover:opacity-0">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="eq-bars absolute left-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <EqBars />
+                    </span>
                   </span>
                   <span className="font-display text-lg tracking-wide text-bone transition-colors duration-300 group-hover:text-chrome md:text-2xl">
                     {t.title}
@@ -121,8 +137,9 @@ export default function Home() {
                   <span className="hidden font-mono text-xs text-muted md:inline">
                     {t.artistName}
                   </span>
-                  <span className="ml-auto font-mono text-xs text-muted">
-                    {t.year}
+                  <span className="relative ml-auto inline-flex w-16 shrink-0 justify-end font-mono text-xs text-muted">
+                    <span className="transition-opacity duration-300 group-hover:opacity-0">{t.year}</span>
+                    <span className="absolute right-0 text-chrome opacity-0 transition-opacity duration-300 group-hover:opacity-100">▶ OPEN</span>
                   </span>
                 </Link>
               </li>

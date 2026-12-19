@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/layout/Footer";
+import Cursor from "@/components/cursor/Cursor";
+import SignalBoot from "@/components/signal/SignalBoot";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -28,6 +30,8 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body className="grain scanlines min-h-screen bg-void text-bone antialiased">
+        <SignalBoot />
+        <Cursor />
         <Navbar />
         <main>{children}</main>
         <Footer />

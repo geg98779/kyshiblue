@@ -1,12 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  SIGNAL_DEFAULTS,
+  SIGNAL_KEY,
+  applySignal,
+  readSignal,
+  signalColors,
+  type Signal,
+} from "@/lib/signal";
 
 /**
  * SIGNAL LAB — 五个互动模块
  * 1. Current Signal  当前状态
  * 2. Taste Signal    审美频率测试
- * 3. Signal Generator 可调视觉信号
+ * 3. Signal Generator 三个滑杆驱动全站氛围（光色 / 颗粒 / 张力），并跨页面记忆
  * 4. Under the Hood   技术面板
  * 5. Open Channel     低门槛联系
  */
@@ -297,28 +305,49 @@ function Question({
 }
 
 /* ────────────────────────────────────────────────
-   3. SIGNAL GENERATOR
+   3. SIGNAL GENERATOR — 三个滑杆驱动全站氛围
    ──────────────────────────────────────────────── */
 
 function SignalGenerator() {
-  const [warmth, setWarmth] = useState(20);
-  const [grain, setGrain] = useState(65);
-  const [tension, setTension] = useState(45);
+  const [warmth, setWarmth] = useState(SIGNAL_DEFAULTS.warmth);
+  const [grain, setGrain] = useState(SIGNAL_DEFAULTS.grain);
+  const [tension, setTension] = useState(SIGNAL_DEFAULTS.tension);
+  // 首次挂载时只读一次 localStorage，之后每次改动都写回
+  const restored = useRef(false);
 
-  const cold = 1 - warmth / 100;
-  const blue = 0.18 + (1 - cold) * 0.28;
+  useEffect(() => {
+    let next: Signal = { warmth, grain, tension };
+    if (!restored.current) {
+      restored.current = true;
+      const saved = readSignal();
+      if (saved) {
+        next = saved;
+        setWarmth(saved.warmth);
+        setGrain(saved.grain);
+        setTension(saved.tension);
+      }
+    }
+    applySignal(next);
+    try {
+      localStorage.setItem(SIGNAL_KEY, JSON.stringify(next));
+    } catch {
+      /* 隐私模式下写不进去，不影响当页效果 */
+    }
+  }, [warmth, grain, tension]);
+
+  const { ice, indigo } = signalColors(warmth);
+  const blue = 0.18 + (warmth / 100) * 0.28;
   const violet = 0.35 + (tension / 100) * 0.35;
   const contrast = 0.85 + (grain / 100) * 0.45;
   const saturation = 0.65 + (warmth / 100) * 0.55;
 
-  const style =
-    warmth < 35 ? "COLD" : warmth > 70 ? "WARM" : "COOL";
+  const style = warmth < 35 ? "COLD" : warmth > 70 ? "WARM" : "COOL";
   const texture = grain < 35 ? "CLEAN" : grain > 70 ? "BROKEN" : "GRAINED";
   const mood = tension < 35 ? "CALM" : tension > 70 ? "TENSE" : "STABLE";
   const match = Math.round(60 + (100 - Math.abs(50 - warmth) / 2) * 0.2);
 
   return (
-    <article className="signal-card relative panel-chrome p-6">
+    <article className="panel-chrome p-6">
       <p className="section-label">Signal generator</p>
       <h3 className="mt-4 font-display text-2xl tracking-wide text-bone">
         Tune a visual signal
@@ -327,11 +356,11 @@ function SignalGenerator() {
       <div
         className="relative mt-6 aspect-[4/3] overflow-hidden rounded-xl border border-white/10"
         style={{
-          background: `radial-gradient(circle at 28% 22%, rgba(139, 233, 255, ${blue}), transparent 58%), linear-gradient(135deg, rgba(6, 7, 11, 1), rgba(43, 48, 90, ${violet}))`,
+          background: `radial-gradient(circle at 28% 22%, rgb(${ice} / ${blue}), transparent 58%), linear-gradient(135deg, rgba(6, 7, 11, 1), rgb(${indigo} / ${violet}))`,
           filter: `contrast(${contrast}) saturate(${saturation})`,
         }}
       >
-        <div className="absolute inset-0 scanlines" />
+        <div className="signal-scan" />
         <div className="absolute inset-0 flex flex-col justify-end p-5">
           <p className="font-mono text-[10px] tracking-brutal text-bone/70">
             {style} / {texture} / {mood}
@@ -366,9 +395,22 @@ function SignalGenerator() {
         />
       </div>
 
-      <p className="mt-6 font-mono text-[10px] leading-relaxed tracking-brutal text-muted">
-        The card changes live. No page reload.
-      </p>
+      <div className="mt-6 flex items-end justify-between gap-4">
+        <p className="font-mono text-[10px] leading-relaxed tracking-brutal text-muted">
+          The whole page reacts — light, grain, accents. Saved across pages.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setWarmth(SIGNAL_DEFAULTS.warmth);
+            setGrain(SIGNAL_DEFAULTS.grain);
+            setTension(SIGNAL_DEFAULTS.tension);
+          }}
+          className="chip shrink-0 px-3 py-2 font-mono text-[10px] tracking-brutal text-muted"
+        >
+          Reset
+        </button>
+      </div>
     </article>
   );
 }

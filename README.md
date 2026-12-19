@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-打开 [http://localhoost:3000](http://localhost:3000)
+打开 [http://localhost:3000](http://localhost:3000)
 
 其他命令：
 
@@ -62,11 +62,19 @@ npm run start   # 运行生产构建（需先 build）
 - **SIGNAL LAB**：首页 Gate 后的互动层，包含五个模块：
   1. `Current Signal` — 当前在听 / 在做 / 在想 / 开放合作。
   2. `Taste Signal` — 三组选择生成 KYSHIBLUE 匹配度、人格化结果、入口专辑与视觉语言，可复制或通过 mailto 发送。
-  3. `Signal Generator` — Warmth / Grain / Tension 滑杆实时改变视觉卡片。
+  3. `Signal Generator` — Warmth / Grain / Tension 滑杆实时改变视觉卡片，同时驱动**全站氛围**：Warmth 切换强调色（冷 = 冰蓝/靛蓝，暖 = 琥珀/粉），Grain 控制胶片颗粒，Tension 控制扫描线与环境光强度。设置写入 `localStorage`，跨页面保留，`Reset` 恢复默认。
   4. `Under the Hood` — 展示实时 FPS、DPR、canvas 数量与技术栈。
   5. `Open Channel` — 用 Intent + Vibe + 一句话生成预填邮件，降低联系门槛。
 - **首页简介**：`KYSHIBLUE` 小标悬浮变冰蓝并拉大字距；三行歌词逐行悬浮右移，标题整体悬浮时实心 / 空心字互逆；说明文字悬浮时出现冰蓝左边框、淡蓝底色与位移；`Read the manifesto →` 悬浮变亮并右移，点击进入 `/about`。
-- 尊重系统「减少动态效果」偏好：开启后跳过入场动画并缩短转场。
+- **首页标题逐字揭示**：三行歌词在进入视口后逐字从下方裁切升起（实心 / 空心交替），一次性播放。
+- **专辑卡片**：悬浮时跟随鼠标 3D 倾斜，封面下方浮现倒影与信息条，光标变为 `OPEN` 胶囊。
+- **单曲列表**：悬浮某一行时序号换成跳动音柱，年份换成 `▶ OPEN`（首页，进入专辑页）或 `▶ PLAY`（单曲页）。
+- **全站细节**：
+  - 自定义光标：金属圆环 + 中心点，可点击元素上圆环收缩并显示 `data-cursor` 标签（如 `OPEN`），文本上变为竖线；仅 `pointer: fine` 设备启用。
+  - 页面转场：客户端路由切换时液态金属幕布先落下再升起（`app/template.tsx`），刷新 / 首次进入不播放。
+  - 导航栏底部有一条随滚动进度从左到右点亮的冰蓝光线。
+  - 404 页复用 Gate 的 3D 场景（雕塑位移幅度更大），`404` 为玻璃描边大字。
+- 尊重系统「减少动态效果」偏好：开启后跳过入场动画、逐字揭示与页面转场，卡片不做倾斜。
 
 ---
 
@@ -74,19 +82,24 @@ npm run start   # 运行生产构建（需先 build）
 
 ```
 src/
-├── app/                    # 路由与页面（含 sitemap.ts / robots.ts / not-found.tsx）
+├── app/                    # 路由与页面（含 template.tsx 转场、sitemap.ts / robots.ts / not-found.tsx）
 ├── components/
-│   ├── albums/             # 程序化封面 CoverArt、专辑卡片
+│   ├── albums/             # 程序化封面 CoverArt、专辑卡片（跟手倾斜 + 倒影）
+│   ├── cursor/             # 自定义金属环光标
 │   ├── gate/               # THE GATE 交互流程与 HTML 覆盖层
-│   ├── music/              # 档案馆筛选/搜索、单曲列表
+│   ├── music/              # 档案馆筛选/搜索、单曲列表、音柱 EqBars
 │   ├── layout/             # Footer
-│   └── navigation/         # Navbar
+│   ├── navigation/         # Navbar（含滚动进度线）
+│   ├── signal/             # Signal Lab、启动时恢复氛围设置的 SignalBoot
+│   └── text/               # 逐字揭示 CharReveal
 ├── three/
 │   ├── scenes/             # GateScene、Marionette、ArchiveScene
+│   ├── materials/          # LiquidMetalMaterial：呼吸位移 + 鼠标涟漪
 │   └── createCoverTexture.ts  # Canvas 程序化专辑封面纹理
 ├── data/                   # albums / tracks / artists / genres
+├── lib/                    # site-url、全站氛围信号 signal.ts
 ├── types/                  # 统一数据类型
-└── styles/globals.css      # 色彩系统、字体、胶片颗粒、扫描线
+└── styles/globals.css      # 色彩系统、字体、金属/玻璃原子类、胶片颗粒、扫描线
 ```
 
 3D Canvas 与 HTML/CSS 内容层分离，页面逻辑没有塞进单个大型组件。
@@ -120,7 +133,11 @@ src/
 
 Tailwind 中已注册 `bg-void / text-bone / text-chrome / text-indigo / text-muted` 等工具类（`chrome` 已重定义为 Ice `#8BE9FF`）。
 
-视觉语言：金属渐变标题字（`.metal-text`）、冰蓝→靛蓝渐变字（`.accent-gradient`）、玻璃描边（`.panel-chrome / .chip / .btn-ghost`）、金属实体按钮（`.btn-metal`）、封面玻璃框 + 高光扫过（`.cover-chrome`）、列表行悬浮光线（`.row-chrome`）。选中态 chip 使用深色文字配冰蓝渐变填充以保证可读性。全局叠加胶片颗粒与扫描线，可在 `globals.css` 中调整或移除。3D 场景（Gate / Archive / Marionette）的氛围光同步使用冰蓝 + 靛蓝，不再有紫色。
+强调色不是写死的：Ice / Indigo 存在 CSS 变量 `--ice-rgb / --indigo-rgb` 里，颗粒、扫描线、环境光分别是 `--grain-opacity / --scan-opacity / --ambient`，全部由首页的 Signal Generator 驱动（见 `src/lib/signal.ts`）。
+
+视觉语言：金属渐变标题字（`.metal-text` 动态流光；`h1.display-title` 为按行平铺的静态金属渐变）、冰蓝→靛蓝渐变字（`.accent-gradient`）、玻璃描边（`.panel-chrome / .chip / .btn-ghost / .text-stroke`）、金属实体按钮（`.btn-metal`）、封面玻璃框 + 高光扫过（`.cover-chrome`）、封面倒影（`.cover-reflect`）、卡片倾斜（`.tilt-inner`，旋转量由 `--rx / --ry` 控制）、列表行悬浮光线（`.row-chrome`）与音柱（`.eq-bars`）、逐字揭示（`.char / .intro-solid / .intro-outline`）、导航进度线（`.nav-progress`）、页面转场幕布（`.page-wipe`）、自定义光标（`.cursor-*`）。选中态 chip 使用深色文字配冰蓝渐变填充以保证可读性。全局叠加胶片颗粒与扫描线，可在 `globals.css` 中调整或移除。
+
+3D：Gate 雕塑使用 `LiquidMetalMaterial`，通过 `onBeforeCompile` 注入顶点位移（呼吸 + 鼠标涟漪）与菲涅尔边缘光。位移场只用 sin/cos，没有用 simplex noise —— 软件渲染下顶点阶段的噪声输出会越界，导致模型炸开。
 
 ---
 
