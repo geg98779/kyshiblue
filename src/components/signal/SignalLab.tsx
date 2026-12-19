@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import {
   SIGNAL_DEFAULTS,
   SIGNAL_KEY,
@@ -9,6 +10,8 @@ import {
   signalColors,
   type Signal,
 } from "@/lib/signal";
+// 这里的 audio 是音效引擎；Taste Signal 里有个叫 sound 的 state（用户选的"声音"），所以起别名
+import { sound as audio, type SliderVoice } from "@/lib/sound";
 
 /**
  * SIGNAL LAB — 五个互动模块
@@ -167,6 +170,14 @@ function TasteSignal() {
     return { archetype: archetype as Archetype, match, info };
   }, [sound, mood, visual]);
 
+  // 结果出现时落一个和弦；之后改选给轻量版
+  const revealed = useRef(false);
+  useEffect(() => {
+    if (!result) return;
+    audio.chord(revealed.current ? "update" : "reveal");
+    revealed.current = true;
+  }, [result]);
+
   const signalText = result
     ? `You are ${result.match}% KYSHIBLUE.\n${result.info.title}\n${result.info.description}\nEntry point: ${result.info.album}\nVisual: ${result.info.visual}`
     : "";
@@ -211,7 +222,7 @@ function TasteSignal() {
             You are
           </p>
           <p className="display-title mt-1 text-4xl text-bone">
-            {result.match}% KYSHIBLUE
+            <CountUp value={result.match} />% KYSHIBLUE
           </p>
           <h4 className="mt-5 font-display text-xl tracking-wide text-bone">
             {result.info.title}
@@ -243,10 +254,12 @@ function TasteSignal() {
             </a>
             <button
               type="button"
+              data-sound="none"
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(signalText);
                   setCopied(true);
+                  audio.copyOk();
                   setTimeout(() => setCopied(false), 1800);
                 } catch {
                   setCopied(false);
@@ -265,6 +278,31 @@ function TasteSignal() {
       )}
     </article>
   );
+}
+
+/** 匹配度数字滚动：0 → 目标值；滚动时配细碎的 tick，音高跟着进度爬升 */
+function CountUp({ value }: { value: number }) {
+  const reduced = useReducedMotion();
+  const [shown, setShown] = useState(reduced ? value : 0);
+
+  useEffect(() => {
+    if (reduced) {
+      setShown(value);
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / 900);
+      setShown(Math.round(value * (1 - Math.pow(1 - p, 3))));
+      audio.countTick(p);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, reduced]);
+
+  return <>{shown}</>;
 }
 
 function Question({
@@ -374,6 +412,7 @@ function SignalGenerator() {
       <div className="mt-6 space-y-5">
         <Slider
           label="Warmth"
+          voice="warmth"
           value={warmth}
           onChange={setWarmth}
           left="Cold"
@@ -381,6 +420,7 @@ function SignalGenerator() {
         />
         <Slider
           label="Grain"
+          voice="grain"
           value={grain}
           onChange={setGrain}
           left="Clean"
@@ -388,6 +428,7 @@ function SignalGenerator() {
         />
         <Slider
           label="Tension"
+          voice="tension"
           value={tension}
           onChange={setTension}
           left="Calm"
@@ -417,12 +458,15 @@ function SignalGenerator() {
 
 function Slider({
   label,
+  voice,
   value,
   onChange,
   left,
   right,
 }: {
   label: string;
+  /** 拖动时哪只小合成器出声 */
+  voice: SliderVoice;
   value: number;
   onChange: (v: number) => void;
   left: string;
@@ -441,7 +485,14 @@ function Slider({
         min={0}
         max={100}
         value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => {
+          const v = Number(e.target.value);
+          onChange(v);
+          audio.sliderMove(voice, v);
+        }}
+        onPointerUp={() => audio.sliderStop(voice)}
+        onPointerCancel={() => audio.sliderStop(voice)}
+        onBlur={() => audio.sliderStop(voice)}
         className="mt-3 w-full accent-chrome"
         aria-label={label}
       />

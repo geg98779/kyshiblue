@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { motion, AnimatePresence } from "framer-motion";
+import { sound } from "@/lib/sound";
 
 const GateScene = dynamic(() => import("@/three/scenes/GateScene"), {
   ssr: false,
@@ -52,11 +53,17 @@ export default function Gate() {
     if (phase === "exiting") return;
     setPhase("exiting");
     tweenRef.current?.kill();
+    // 穿越音：上升音跟着镜头飞行（时长对齐），落地那一刻给一记低频冲击
+    const duration = reduced ? 0.3 : 1.6;
+    sound.riser(reduced);
     gsap.to(progressRef, {
       current: 2,
-      duration: reduced ? 0.3 : 1.6,
+      duration,
       ease: "power2.in",
-      onComplete: () => router.push("/music"),
+      onComplete: () => {
+        sound.impact();
+        router.push("/music");
+      },
     });
   }, [phase, reduced, router]);
 
@@ -165,6 +172,7 @@ export default function Gate() {
             <button
               onClick={enterWorld}
               disabled={phase !== "idle"}
+              data-sound="none"
               className="btn-metal group relative px-12 py-4 font-mono text-sm tracking-brutal"
             >
               Enter the world

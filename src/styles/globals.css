@@ -384,6 +384,39 @@ body {
     animation-delay: -0.15s;
   }
 
+  /* ── 声音开关：三根小音柱，出声时跳动 ── */
+  .sound-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .sound-bars i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--ice);
+    transform-origin: bottom;
+    transform: scaleY(0.22);
+    transition: transform 0.4s ease;
+  }
+
+  .sound-bars.is-live i {
+    animation: eq-bounce 0.9s ease-in-out infinite;
+  }
+
+  .sound-bars i:nth-child(2) {
+    animation-duration: 0.65s;
+    animation-delay: -0.3s;
+  }
+
+  .sound-bars i:nth-child(3) {
+    animation-duration: 0.78s;
+    animation-delay: -0.5s;
+  }
+
   /* ── Signal Generator 色卡内的扫描线（局部，不是全屏那个 .scanlines） ── */
   .signal-scan {
     position: absolute;
@@ -734,7 +767,8 @@ body {
   .metal-text,
   .gate-word-solid,
   .intro-solid,
-  .eq-bars span {
+  .eq-bars span,
+  .sound-bars i {
     animation: none !important;
   }
   .tilt-inner {

@@ -3,6 +3,12 @@
 import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { sound } from "@/lib/sound";
+
+const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
 
 /**
  * 液态金属 — Chrome Torus Knot
@@ -136,6 +142,9 @@ export default function LiquidMetalMaterial({
       world: new THREE.Vector3(),
       inv: new THREE.Matrix4(),
       last: new THREE.Vector2(0, 0),
+      scale: new THREE.Vector3(1, 1, 1),
+      quat: new THREE.Quaternion(),
+      axis: new THREE.Vector3(),
       strength: 0.3,
     }),
     []
@@ -158,8 +167,11 @@ export default function LiquidMetalMaterial({
     [uniforms]
   );
 
-  useFrame(({ clock, pointer, camera }) => {
+  useFrame(({ clock, pointer, camera }, delta) => {
     uniforms.uTime.value = clock.getElapsedTime();
+
+    // 指针离雕塑多近（1 = 在雕塑上，0 = 远离）：涟漪声只在雕塑附近出声
+    let prox = 0;
 
     const obj = targetRef?.current;
     if (obj) {
@@ -171,6 +183,20 @@ export default function LiquidMetalMaterial({
       tools.world.copy(origin).addScaledVector(direction, dist);
       tools.inv.copy(obj.matrixWorld).invert();
       uniforms.uHit.value.copy(tools.world).applyMatrix4(tools.inv);
+
+      // 指针离雕塑多近（1 = 在雕塑上，0 = 远离）：涟漪声只在雕塑附近出声。
+      // 环面结 (2,3) 的曲线在局部 xy 平面内：径向最远到 1.65 × 1.5，纵深 ±1.65 × 0.5，
+      // 再加上管径 0.5；按世界朝向把这两段投影到屏幕的横 / 纵方向，得到一个随自转变化的椭圆。
+      obj.getWorldScale(tools.scale);
+      obj.getWorldQuaternion(tools.quat);
+      // 某个局部轴在屏幕横 / 纵方向上的投影长度
+      const project = (x: number, y: number, z: number, component: "x" | "y") =>
+        Math.abs(tools.axis.set(x, y, z).applyQuaternion(tools.quat)[component]);
+      const halfW = (2.475 * project(1, 0, 0, "x") + 0.825 * project(0, 0, 1, "x") + 0.5) * tools.scale.x;
+      const halfH = (2.475 * project(0, 1, 0, "y") + 0.825 * project(0, 0, 1, "y") + 0.5) * tools.scale.y;
+      const dx = (tools.world.x - tools.center.x) / Math.max(halfW, 0.001);
+      const dy = (tools.world.y - tools.center.y) / Math.max(halfH, 0.001);
+      prox = 1 - smoothstep(0.55, 1, Math.hypot(dx, dy));
     } else {
       uniforms.uHit.value.set(pointer.x * 2.2, pointer.y * 2.0, 0.4);
     }
@@ -180,6 +206,11 @@ export default function LiquidMetalMaterial({
     tools.last.copy(pointer);
     tools.strength = THREE.MathUtils.lerp(tools.strength, Math.min(1, 0.3 + speed * 18), 0.06);
     uniforms.uHitStrength.value = tools.strength;
+
+    // 涟漪声：强度乘以"离雕塑多近"，在页面空白处快速移动鼠标不会响；
+    // 液滴看的是瞬时速度（NDC/秒），所以要把每帧位移除以帧时长
+    const velocity = speed / Math.max(delta, 1 / 240);
+    sound.ripple(tools.strength, prox, Math.min(delta, 0.1), velocity);
   });
 
   return (

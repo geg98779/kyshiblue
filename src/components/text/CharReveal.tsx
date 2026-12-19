@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { sound } from "@/lib/sound";
 
 type Segment = { text: string; tone: "solid" | "outline" };
 
@@ -19,10 +21,33 @@ export default function CharReveal({
   delay?: number;
 }) {
   const reduced = useReducedMotion();
+  const timers = useRef<number[]>([]);
   let index = 0;
 
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach((id) => window.clearTimeout(id));
+  }, []);
+
+  // 金属字粒的碎响：每 3 个字一粒，按和动画相同的延迟公式排好
+  const onViewportEnter = () => {
+    if (reduced) return;
+    timers.current.forEach((id) => window.clearTimeout(id));
+    const total = segments.reduce((n, s) => n + s.text.replace(/\s+/g, "").length, 0);
+    timers.current = [];
+    for (let i = 0; i < total; i += 3) {
+      const at = (delay + i * 0.028 + 0.1) * 1000;
+      const id = window.setTimeout(() => sound.charTick(i), at);
+      timers.current.push(id);
+    }
+  };
+
   return (
-    <span className={className}>
+    <motion.span
+      className={className}
+      onViewportEnter={onViewportEnter}
+      viewport={{ once: true, margin: "-60px" }}
+    >
       {segments.map((seg, si) => (
         <span key={si} aria-hidden>
           {seg.text.split(/(\s+)/).map((part, pi) =>
@@ -53,6 +78,6 @@ export default function CharReveal({
         </span>
       ))}
       <span className="sr-only">{segments.map((s) => s.text).join("")}</span>
-    </span>
+    </motion.span>
   );
 }

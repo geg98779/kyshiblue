@@ -35,6 +35,7 @@ npm run start   # 运行生产构建（需先 build）
 | 样式 | Tailwind CSS 3 + 自定义 CSS 设计系统                 |
 | 3D | Three.js + React Three Fiber 8 + Drei         |
 | 动画 | GSAP（镜头/转场）+ Framer Motion（UI 动效）             |
+| 音频 | Web Audio API（全部实时合成，无音频文件）                |
 
 不需要数据库、登录或后台。所有内容来自本地 TypeScript 数据文件。
 
@@ -74,6 +75,12 @@ npm run start   # 运行生产构建（需先 build）
   - 页面转场：客户端路由切换时液态金属幕布先落下再升起（`app/template.tsx`），刷新 / 首次进入不播放。
   - 导航栏底部有一条随滚动进度从左到右点亮的冰蓝光线。
   - 404 页复用 Gate 的 3D 场景（雕塑位移幅度更大），`404` 为玻璃描边大字。
+- **声音**（导航栏右侧 `Sound on / off` 开关；浏览器不允许自动播放，首次点击或按键后才开始出声；静音偏好会记住；系统开启「减少动态效果」时默认静音）：
+  - Gate：雕塑背后有随灯光呼吸的低频底噪，首屏滚出视口后压低；鼠标在雕塑表面快速划过时有液态金属微光声，超过约 1200 px/s 会落「液滴」；点击 `Enter the world` 是上升音 + 落地低频冲击。
+  - 导航：悬停 tick、点击确认音。
+  - 专辑卡片：封面跟手倾斜时有滑动声，点击打开时一声落定；Archive 的 3D 封面悬停时按专辑序号在 A 小调五声音阶上取一个音。
+  - Signal Lab：三个滑杆各是一只小合成器（Warmth 三角波音高、Grain 窄带噪声、Tension 锯齿波低通），Taste Signal 结果揭晓时数字滚动 + 和弦，复制成功一声 blip。
+  - 首页三行标题逐字升起时每 3 个字一粒金属碎响；全站按钮 / chip / 开关有统一的点击音。
 - 尊重系统「减少动态效果」偏好：开启后跳过入场动画、逐字揭示与页面转场，卡片不做倾斜。
 
 ---
@@ -89,15 +96,16 @@ src/
 │   ├── gate/               # THE GATE 交互流程与 HTML 覆盖层
 │   ├── music/              # 档案馆筛选/搜索、单曲列表、音柱 EqBars
 │   ├── layout/             # Footer
-│   ├── navigation/         # Navbar（含滚动进度线）
+│   ├── navigation/         # Navbar（含滚动进度线、声音开关）
 │   ├── signal/             # Signal Lab、启动时恢复氛围设置的 SignalBoot
+│   ├── sound/              # SoundProvider（全局委托播放）、SoundToggle（导航栏开关）
 │   └── text/               # 逐字揭示 CharReveal
 ├── three/
 │   ├── scenes/             # GateScene、Marionette、ArchiveScene
 │   ├── materials/          # LiquidMetalMaterial：呼吸位移 + 鼠标涟漪
 │   └── createCoverTexture.ts  # Canvas 程序化专辑封面纹理
 ├── data/                   # albums / tracks / artists / genres
-├── lib/                    # site-url、全站氛围信号 signal.ts
+├── lib/                    # site-url、全站氛围信号 signal.ts、音效引擎 sound.ts
 ├── types/                  # 统一数据类型
 └── styles/globals.css      # 色彩系统、字体、金属/玻璃原子类、胶片颗粒、扫描线
 ```
@@ -138,6 +146,18 @@ Tailwind 中已注册 `bg-void / text-bone / text-chrome / text-indigo / text-mu
 视觉语言：金属渐变标题字（`.metal-text` 动态流光；`h1.display-title` 为按行平铺的静态金属渐变）、冰蓝→靛蓝渐变字（`.accent-gradient`）、玻璃描边（`.panel-chrome / .chip / .btn-ghost / .text-stroke`）、金属实体按钮（`.btn-metal`）、封面玻璃框 + 高光扫过（`.cover-chrome`）、封面倒影（`.cover-reflect`）、卡片倾斜（`.tilt-inner`，旋转量由 `--rx / --ry` 控制）、列表行悬浮光线（`.row-chrome`）与音柱（`.eq-bars`）、逐字揭示（`.char / .intro-solid / .intro-outline`）、导航进度线（`.nav-progress`）、页面转场幕布（`.page-wipe`）、自定义光标（`.cursor-*`）。选中态 chip 使用深色文字配冰蓝渐变填充以保证可读性。全局叠加胶片颗粒与扫描线，可在 `globals.css` 中调整或移除。
 
 3D：Gate 雕塑使用 `LiquidMetalMaterial`，通过 `onBeforeCompile` 注入顶点位移（呼吸 + 鼠标涟漪）与菲涅尔边缘光。位移场只用 sin/cos，没有用 simplex noise —— 软件渲染下顶点阶段的噪声输出会越界，导致模型炸开。
+
+---
+
+## 声音系统
+
+全部音效由 `src/lib/sound.ts` 用 Web Audio 实时合成：振荡器 + 噪声 + 滤波器，没有任何音频文件。金属感来自非谐波分音（1 / 2.76 / 5.404 / 8.933），液态感来自上扬的液滴音。
+
+- **解锁**：浏览器禁止自动播放，首次 `pointerdown` / `keydown` 之后才 `resume()`；切到别的标签页会挂起，回来再恢复。
+- **静音**：状态记在 `localStorage["kyshiblue-sound"]`，导航栏开关切换；`prefers-reduced-motion` 且没有记录时默认静音。
+- **挂接方式**：一次性音效是声明式的 —— `data-sound-hover="navHover"`、`data-sound-click="cardOpen"`；`button / [role=button] / .btn-ghost / .btn-metal` 默认带通用点击音，`data-sound="none"` 可以排除。持续层（底噪、涟漪、滑动、滑杆）由组件每帧或每次事件直接调用引擎。
+- **电平**：没有用 `DynamicsCompressor` —— 实测图上一旦挂了循环噪声源（卡片滑动层、Gate 底噪），它的压缩量会从 14 dB 掉到 3 dB 左右。每个音效的增益按离线渲染量出的峰值定好（点击约 -16 dBFS、底噪 RMS 约 -28 dBFS、穿越冲击约 -7 dBFS），末级用一条无状态的软削波曲线兜底，输出不会超过 0.96。
+- **调音**：改完 `sound.ts` 里的增益，用 `OfflineAudioContext` 把每个音效渲染一遍量峰值 / RMS，不需要靠耳朵猜。
 
 ---
 

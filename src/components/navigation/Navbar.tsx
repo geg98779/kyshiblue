@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import SoundToggle from "@/components/sound/SoundToggle";
 
 const links = [
   { href: "/", label: "Gate" },
@@ -69,50 +70,58 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
           href="/"
+          data-sound-hover="navHover"
+          data-sound-click="navClick"
           className="gate-logo metal-text text-[15px] transition-opacity duration-300 hover:opacity-80"
         >
           KYSHIBLUE
         </Link>
 
-        {/* Desktop nav */}
-        <ul className="hidden items-center gap-2 md:flex">
-          {links.map((l) => {
-            const active =
-              l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-            return (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={`block rounded-full px-3 py-1.5 font-mono text-xs tracking-brutal transition-all duration-300 ${
-                    active
-                      ? "bg-white/[0.07] text-bone"
-                      : "text-muted hover:bg-white/[0.05] hover:text-bone"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex items-center gap-3">
+          {/* Desktop nav */}
+          <ul className="hidden items-center gap-2 md:flex">
+            {links.map((l) => {
+              const active =
+                l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    data-sound-hover="navHover"
+                    data-sound-click="navClick"
+                    className={`block rounded-full px-3 py-1.5 font-mono text-xs tracking-brutal transition-all duration-300 ${
+                      active
+                        ? "bg-white/[0.07] text-bone"
+                        : "text-muted hover:bg-white/[0.05] hover:text-bone"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-        >
-          <span
-            className={`h-px w-6 bg-bone transition-transform duration-300 ${
-              open ? "translate-y-[3.5px] rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`h-px w-6 bg-bone transition-transform duration-300 ${
-              open ? "-translate-y-[3.5px] -rotate-45" : ""
-            }`}
-          />
-        </button>
+          <SoundToggle />
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          >
+            <span
+              className={`h-px w-6 bg-bone transition-transform duration-300 ${
+                open ? "translate-y-[3.5px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`h-px w-6 bg-bone transition-transform duration-300 ${
+                open ? "-translate-y-[3.5px] -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -126,6 +135,8 @@ export default function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
+                data-sound-hover="navHover"
+                data-sound-click="navClick"
                 className="block py-2 font-mono text-sm tracking-brutal text-muted transition-colors hover:text-bone"
               >
                 {l.label}

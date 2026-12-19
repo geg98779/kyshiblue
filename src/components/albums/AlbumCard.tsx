@@ -5,9 +5,11 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import type { Album } from "@/types";
 import CoverArt from "./CoverArt";
+import { sound } from "@/lib/sound";
 
 export default function AlbumCard({ album, index = 0 }: { album: Album; index?: number }) {
   const tiltRef = useRef<HTMLDivElement>(null);
+  const lastPointer = useRef<{ x: number; y: number; t: number } | null>(null);
 
   // 跟手倾斜：鼠标在卡片内的位置 → rotateX / rotateY（只写 CSS 变量，不触发重渲染）
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -19,12 +21,23 @@ export default function AlbumCard({ album, index = 0 }: { album: Album; index?: 
     const py = (e.clientY - r.top) / r.height - 0.5;
     el.style.setProperty("--rx", `${(-py * 8).toFixed(2)}deg`);
     el.style.setProperty("--ry", `${(px * 8).toFixed(2)}deg`);
+
+    // 滑动声跟着指针速度走，停手后由引擎自己收掉
+    const now = performance.now();
+    const prev = lastPointer.current;
+    lastPointer.current = { x: e.clientX, y: e.clientY, t: now };
+    if (prev) {
+      const dist = Math.hypot(e.clientX - prev.x, e.clientY - prev.y);
+      const speed = dist / Math.max(now - prev.t, 1);
+      sound.slide(Math.min(speed / 1.6, 1));
+    }
   };
 
   const resetTilt = () => {
     const el = tiltRef.current;
     el?.style.setProperty("--rx", "0deg");
     el?.style.setProperty("--ry", "0deg");
+    lastPointer.current = null;
   };
 
   return (
@@ -46,7 +59,12 @@ export default function AlbumCard({ album, index = 0 }: { album: Album; index?: 
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
         >
           <div className="tilt-inner">
-            <Link href={`/music/albums/${album.slug}`} className="group block" data-cursor="Open">
+            <Link
+              href={`/music/albums/${album.slug}`}
+              className="group block"
+              data-cursor="Open"
+              data-sound-click="cardOpen"
+            >
               <div className="relative">
                 <div className="cover-chrome">
                   <div className="relative">

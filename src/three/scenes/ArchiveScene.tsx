@@ -6,6 +6,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import type { Album } from "@/types";
 import { createCoverTexture } from "@/three/createCoverTexture";
+import { sound } from "@/lib/sound";
 
 /**
  * THE ARCHIVE — 超现实地下音乐档案馆
@@ -146,6 +147,7 @@ function ArchiveContent({
           dimmed={Boolean(selectedSlug) && selectedSlug !== album.slug}
           onHover={onHover}
           onSelect={onSelect}
+          note={i}
         />
       ))}
 
@@ -175,6 +177,7 @@ function AlbumSlab({
   dimmed,
   onHover,
   onSelect,
+  note,
 }: {
   album: Album;
   position: [number, number, number];
@@ -183,6 +186,8 @@ function AlbumSlab({
   dimmed: boolean;
   onHover: (a: Album | null) => void;
   onSelect: (a: Album) => void;
+  /** 在场景里的序号：悬浮时按它在五声音阶上取一个音 */
+  note: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
@@ -303,6 +308,7 @@ function AlbumSlab({
           if (dimmed || selected) return;
           setHovered(true);
           onHover(album);
+          sound.note(note);
         }}
         onPointerOut={() => {
           setHovered(false);
@@ -313,6 +319,7 @@ function AlbumSlab({
           if (selected || dimmed) return;
           setHovered(false);
           onHover(null);
+          sound.play("cardOpen");
           onSelect(album);
         }}
       >

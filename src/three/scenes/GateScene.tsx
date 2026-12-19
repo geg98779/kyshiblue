@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import LiquidMetalMaterial from "@/three/materials/LiquidMetalMaterial";
+import { sound } from "@/lib/sound";
 
 /**
  * THE GATE — 黑暗超现实入口场景
@@ -46,7 +47,14 @@ function SceneContent({
   const keyLight = useRef<THREE.SpotLight>(null);
   const pointer = useRef({ x: 0, y: 0 });
 
-  useFrame(({ camera, pointer: p, clock }) => {
+  // 环境底噪：随场景挂载开始、卸载淡出；404 页不出声
+  useEffect(() => {
+    if (lost) return;
+    sound.gateStart();
+    return () => sound.gateStop();
+  }, [lost]);
+
+  useFrame(({ camera, pointer: p, clock }, delta) => {
     const t = clock.getElapsedTime();
     const progress = progressRef.current;
 
@@ -64,6 +72,16 @@ function SceneContent({
       z
     );
     camera.lookAt(0, 0.2, 0);
+
+    if (!lost) {
+      // 底噪跟着灯光的节奏呼吸；首屏滚出视口、或正在穿越时压低
+      const hero = Math.max(0, 1 - window.scrollY / window.innerHeight);
+      sound.gateFrame(
+        Math.sin(t * 0.5) * 0.6 + Math.sin(t * 1.6) * 0.4,
+        hero * (1 - Math.min(exit, 1)),
+        Math.min(delta, 0.1)
+      );
+    }
 
     if (ringRef.current) {
       ringRef.current.rotation.z = t * 0.05;
